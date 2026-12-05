@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Protista Card Clash</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff0f7;--bg2:#f1e6ff;--cd:#fff;--tx:#4a2540;--mu:#8a6580;--ac:#e0609a;--sh:#b8427a;--on:#fff;--ak:#ffe3f0;--bd:#f6c6dc;--lav:#b79ced;--ok:#34a47a;--okb:#dcf7ea;--bad:#d9506a;--bk:#ffe3e8}
+html{background:var(--bg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1626;--bg2:#241a3a;--cd:#3b2236;--tx:#ffe9f4;--mu:#d2a8c2;--ac:#ff8fc0;--sh:#c75a93;--on:#3a0f27;--ak:#52304a;--bd:#6b4262;--lav:#b79ced;--ok:#6fe0b0;--okb:#1f4a3a;--bad:#ff8a9c;--bk:#54222c}}
+:root[data-theme="dark"]{--bg:#2a1626;--bg2:#241a3a;--cd:#3b2236;--tx:#ffe9f4;--mu:#d2a8c2;--ac:#ff8fc0;--sh:#c75a93;--on:#3a0f27;--ak:#52304a;--bd:#6b4262;--lav:#b79ced;--ok:#6fe0b0;--okb:#1f4a3a;--bad:#ff8a9c;--bk:#54222c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--tx);font:16px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif}
+.w{max-width:620px;margin:0 auto;padding:14px}
+h1{font-weight:600;font-size:2.1rem;line-height:1.1;margin:.3em 0;text-align:center;color:var(--ac)}
+h2{font-weight:600;font-size:1.2rem;margin:.6em 0}
+h3{margin:1em 0 .4em}
+.cd{background:var(--cd);border:3px solid var(--bd);border-radius:24px;padding:16px;margin:12px 0;box-shadow:0 6px 0 var(--bd)}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-weight:600;margin-bottom:6px}
+.bar{height:16px;background:var(--cd);border-radius:9px;overflow:hidden;border:2px solid var(--bd)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lav),var(--ac));border-radius:9px;transition:width .6s}
+small{color:var(--mu)}
+.tg span{font-size:.8rem;background:var(--ak);padding:2px 10px;border-radius:99px;margin-right:6px;font-weight:600}
+.btn{font:inherit;font-weight:600;background:var(--ac);color:var(--on);border:0;border-radius:99px;padding:12px;width:100%;margin-top:12px;cursor:pointer;box-shadow:0 4px 0 var(--sh)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.alt{background:var(--lav);box-shadow:0 4px 0 #8d72cc;color:#2d1a52}
+.op,.ch{font:inherit;color:var(--tx);background:var(--cd);border:2px solid var(--bd);cursor:pointer}
+.op{display:block;width:100%;text-align:left;border-radius:16px;padding:12px;margin:8px 0}
+.op:hover,.ch:hover{border-color:var(--ac)}
+.rw{padding:9px 0;border-top:2px dashed var(--bd)}
+.ch{border-radius:99px;padding:6px 12px;margin:5px 5px 0 0;font-size:.9rem}
+.sel{border-color:var(--ac);background:var(--ak)}
+.ok{border-color:var(--ok)!important;background:var(--okb)!important}
+.no{border-color:var(--bad)!important;background:var(--bk)!important}
+.fb{border-radius:20px;padding:14px;margin:12px 0;border:3px solid}
+.fb.g{background:var(--okb);border-color:var(--ok)}
+.fb.b{background:var(--bk);border-color:var(--bad)}
+.pc{display:flex;justify-content:center;margin:8px 0}
+.pc>svg{background:var(--ak);border-radius:50%;border:3px solid var(--bd)}
+.cr{width:100%;max-width:150px;border:3px solid var(--lav);border-radius:16px;background:var(--cd);padding:6px;text-align:center;font-size:.75rem;line-height:1.3}
+.cr b{display:block;font-size:.85rem}
+.cr svg{display:block;margin:0 auto 4px;background:var(--ak);border-radius:12px}
+.nw{animation:pop .6s ease-out}
+@keyframes pop{from{transform:scale(.3) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.nw{animation:none}.bar i{transition:none}}
+.lk{filter:grayscale(1);opacity:.35}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;justify-items:center}
+.big{font-size:3rem;text-align:center}
+.tip{background:var(--ak);border-radius:16px;padding:10px 12px}
+.coach{display:flex;align-items:center;gap:10px;margin:12px 0}.coach>svg{flex:none;background:var(--ak);border-radius:20px}.bub{flex:1;background:var(--cd);border:3px solid var(--bd);border-radius:18px;padding:8px 12px;font-size:.92rem}.bub.g{background:var(--okb);border-color:var(--ok)}.bub.b{background:var(--bk);border-color:var(--bad)}.pick{display:flex;gap:8px}.pk{flex:1;font:inherit;color:var(--tx);background:var(--cd);border:3px solid var(--bd);border-radius:20px;padding:6px;cursor:pointer}.pk.sel{border-color:var(--ac);background:var(--ak)}.strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.strip svg{background:var(--ak);border-radius:50%;border:3px solid var(--bd);max-width:100%}
+.mu{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:5;width:44px;height:44px;border-radius:50%;border:3px solid var(--bd);background:var(--cd);font-size:1.3rem;cursor:pointer;box-shadow:0 3px 0 var(--bd)}
+ol{padding-left:20px}
+:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+</style>
+</head>
+<body>
+<button class="mu" id="mu" aria-label="Turn music on or off">🎵</button>
+<div class="w" id="app"></div>
+<script>
+const I={
+amoeba:'<g fill="#8fcfe3"><ellipse cx="50" cy="52" rx="28" ry="22"/><ellipse cx="22" cy="40" rx="13" ry="7" transform="rotate(-30 22 40)"/><ellipse cx="80" cy="36" rx="13" ry="6" transform="rotate(30 80 36)"/><ellipse cx="76" cy="76" rx="12" ry="7" transform="rotate(-25 76 76)"/><ellipse cx="26" cy="74" rx="10" ry="6" transform="rotate(30 26 74)"/></g><circle cx="46" cy="50" r="9" fill="#4d78a8"/><circle cx="66" cy="62" r="6" fill="#eaf8fc"/>',
+param:'<g transform="rotate(-25 50 50)"><ellipse cx="50" cy="50" rx="40" ry="19" fill="none" stroke="#e08a3c" stroke-width="7" stroke-dasharray="1.5 4"/><ellipse cx="50" cy="50" rx="36" ry="15" fill="#f4d9a8"/><ellipse cx="50" cy="50" rx="8" ry="5" fill="#a0522d"/><circle cx="30" cy="50" r="4" fill="#fff"/><circle cx="70" cy="50" r="4" fill="#fff"/></g>',
+euglena:'<g transform="rotate(20 50 50)"><path d="M10 52Q30 34 66 44Q84 50 66 60Q30 70 10 52Z" fill="#7cc24a"/><g fill="#3f8f2f"><circle cx="34" cy="50" r="4"/><circle cx="48" cy="52" r="4"/></g><circle cx="66" cy="51" r="3" fill="#d33"/><path d="M72 50Q92 42 86 20" stroke="#4b6b2a" stroke-width="2.5" fill="none"/></g>',
+plas:'<circle cx="50" cy="50" r="38" fill="#e8737b"/><circle cx="50" cy="50" r="14" fill="#f3a6ac"/><path d="M26 42Q50 22 76 42Q54 36 36 50Z" fill="#6a3d9a"/><circle cx="62" cy="62" r="4" fill="#6a3d9a"/>',
+chlam:'<path d="M44 34Q38 20 46 8M56 34Q62 20 54 8" stroke="#4b6b2a" stroke-width="2.5" fill="none"/><circle cx="50" cy="58" r="26" fill="#a6d878"/><path d="M30 62A20 20 0 0 0 70 62A13 13 0 0 1 30 62Z" fill="#2e8b3d"/><circle cx="50" cy="52" r="5" fill="#5a7d2a"/>',
+fucus:'<g stroke="#8a5a2b" stroke-width="5" fill="none" stroke-linecap="round"><path d="M50 94V55M50 72L30 48M50 62L70 40M30 48L22 30M30 48L38 28M70 40L62 22M70 40L80 24"/></g><g fill="#c9a24a"><circle cx="22" cy="28" r="5"/><circle cx="38" cy="26" r="5"/><circle cx="62" cy="20" r="5"/><circle cx="80" cy="22" r="5"/></g>',
+chlor:'<g fill="#58b947"><circle cx="35" cy="38" r="15"/><circle cx="64" cy="35" r="14"/><circle cx="50" cy="66" r="16"/><circle cx="80" cy="64" r="11"/><circle cx="22" cy="68" r="11"/></g><g fill="#2d7a2e"><circle cx="35" cy="38" r="5"/><circle cx="64" cy="35" r="5"/><circle cx="50" cy="66" r="5"/><circle cx="80" cy="64" r="4"/><circle cx="22" cy="68" r="4"/></g>'};
+Object.assign(I,{
+cell:'<circle cx="50" cy="50" r="40" fill="#ffd1e6"/><circle cx="50" cy="50" r="18" fill="#b79ced"/><circle cx="50" cy="50" r="7" fill="#6f4fb5"/><g fill="#f5a1c8"><ellipse cx="26" cy="34" rx="7" ry="4"/><ellipse cx="74" cy="66" rx="7" ry="4"/><ellipse cx="72" cy="30" rx="5" ry="3"/></g>',
+forms:'<circle cx="18" cy="50" r="11" fill="#8fcfe3"/><circle cx="18" cy="50" r="4" fill="#4d78a8"/><g fill="#a6d878"><circle cx="48" cy="40" r="9"/><circle cx="62" cy="48" r="9"/><circle cx="48" cy="58" r="9"/><circle cx="36" cy="49" r="9"/></g><path d="M84 88V50M84 70L74 56M84 62L94 48" stroke="#8a5a2b" stroke-width="5" fill="none" stroke-linecap="round"/>',
+sewage:'<circle cx="50" cy="50" r="42" fill="#8fb8c9"/><circle cx="50" cy="50" r="32" fill="#a9d3e3"/><path d="M50 50L84 38M50 50L16 62" stroke="#5a5a7a" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="#5a5a7a"/><g fill="#58b947"><circle cx="34" cy="34" r="4"/><circle cx="66" cy="62" r="4"/><circle cx="60" cy="30" r="3"/></g>',
+mosq:'<ellipse cx="46" cy="56" rx="22" ry="8" fill="#6b5b6e"/><circle cx="26" cy="54" r="7" fill="#6b5b6e"/><path d="M20 55L6 66" stroke="#6b5b6e" stroke-width="2.5"/><ellipse cx="50" cy="40" rx="18" ry="6" fill="#dfe9ff" transform="rotate(-25 50 40)"/><ellipse cx="58" cy="36" rx="16" ry="5" fill="#cfe0ff" transform="rotate(-10 58 36)"/><path d="M40 62L34 82M50 63L50 84M60 62L68 82" stroke="#6b5b6e" stroke-width="2.5"/>',
+zoo:'<ellipse cx="50" cy="58" rx="14" ry="22" fill="#f3b5a8"/><path d="M40 42Q20 22 10 26M60 42Q80 22 90 26" stroke="#c7776a" fill="none" stroke-width="3"/><circle cx="45" cy="50" r="2.5" fill="#333"/><circle cx="55" cy="50" r="2.5" fill="#333"/>'});
+const CARDS={
+chlam:["<i>Chlamydomonas</i> sp.","Phylum Chlorophyta","Green alga, chlorophyll a and b"],
+fucus:["<i>Fucus</i> sp.","Phylum Phaeophyta","Brown alga, fucoxanthin"],
+amoeba:["<i>Amoeba</i> sp.","Phylum Rhizopoda","Moves by pseudopodia"],
+param:["<i>Paramecium</i> sp.","Phylum Ciliophora","Moves by cilia"],
+euglena:["<i>Euglena</i> sp.","Phylum Euglenophyta","Flagella, mixotrophic"],
+plas:["<i>Plasmodium</i> sp.","Phylum Apicomplexa","Nonmotile, causes malaria"],
+chlor:["<i>Chlorella</i> sp.","Green alga","Food for zooplankton"]};
+const ST=[
+{e:"🔬",n:"Meet the Protists",lo:"1.3 (a) Unique characteristics of Protista",tip:"Protists are eukaryotes. Most are unicellular, some are colonial unicellular and some are simple multicellular. Nutrition can be photoautotrophic (algae), heterotrophic (most protozoa) or mixotrophic (<i>Euglena</i> sp.)."},
+{e:"🌸",n:"The Protist Family Tree",lo:"1.3 (b) Classification of Protista",tip:"Algae are photosynthetic: Chlorophyta have chlorophyll a and b, Phaeophyta have fucoxanthin. Protozoa are ingestive and are grouped by locomotion: pseudopodia, cilia, flagella or nonmotile."},
+{e:"💖",n:"Heroes and Villains",lo:"1.3 (c) Roles of Protista",tip:"<i>Chlorella</i> sp. is a food source. <i>Plasmodium</i> sp. causes malaria. Protozoa and algae help in sewage treatment."}];
+const P={1:10,2:20,3:30},LV=["","Easy","Medium","Hard"];
+const TY={mcq:"Multiple choice",img:"Image ID",scn:"Scenario",match:"Matching",sort:"Sorting"};
+const AL="Algae (plant-like)",PZ="Protozoa (animal-like)";
+const Q=[
+{s:0,l:1,t:"mcq",q:"Protista belong to which domain in Woese’s three-domain system?",o:["Eukarya","Bacteria","Archaea","Protista"],e:"Protists are eukaryotes: their cells have a nucleus and membrane-enclosed organelles. Bacteria and Archaea are prokaryotes, and Protista is a kingdom, not a domain."},
+{s:0,l:1,t:"mcq",q:"Which statement best describes how protists are organised?",o:["Mostly unicellular, some colonial unicellular, some simple multicellular","All are complex multicellular organisms with tissues","All are prokaryotic cells with a nucleoid","All are unicellular with no colonial forms"],e:"Most protists are unicellular. Some are colonial unicellular and a few are simple multicellular."},
+{s:0,l:2,t:"match",c:"chlam",q:"Match each protist to its mode of nutrition.",cats:["Photoautotrophic","Heterotrophic (holozoic)","Mixotrophic"],it:[["<i>Chlamydomonas</i> sp.",0],["<i>Amoeba</i> sp.",1],["<i>Euglena</i> sp.",2],["<i>Fucus</i> sp.",0]],e:"Algae are photosynthetic (photoautotrophic). Most protozoa, such as <i>Amoeba</i>, ingest food (heterotrophic, holozoic). <i>Euglena</i> does both, so it is mixotrophic."},
+{s:0,l:2,t:"img",img:"euglena",c:"euglena",q:"This protist has chloroplasts and a flagellum, and it can also ingest food. What is its mode of nutrition?",o:["Mixotrophic","Photoautotrophic only","Heterotrophic only","Chemoautotrophic"],e:"<i>Euglena</i> sp. photosynthesises and can also ingest food (holozoic), which is mixotrophic nutrition."},
+{s:0,l:3,t:"scn",q:"A student claims: “All protists are animal-like heterotrophs.” Which evidence best disproves this?",o:["Algae such as <i>Chlamydomonas</i> photosynthesise, and <i>Euglena</i> is mixotrophic","Protists are prokaryotes","Some protists cause malaria","Protists have no nucleus"],e:"Protista show photoautotrophic (algae), heterotrophic (most protozoa) and mixotrophic (<i>Euglena</i>) nutrition, so the claim is false."},
+{s:1,l:1,t:"sort",q:"Sort each protist into the correct group.",cats:[AL,PZ],it:[["<i>Chlamydomonas</i> sp.",0],["<i>Paramecium</i> sp.",1],["<i>Fucus</i> sp.",0],["<i>Amoeba</i> sp.",1],["<i>Plasmodium</i> sp.",1]],e:"Algae are photosynthetic (plant-like), while protozoa are holozoic or ingestive (animal-like). <i>Paramecium</i>, <i>Amoeba</i> and <i>Plasmodium</i> are protozoa."},
+{s:1,l:1,t:"img",img:"chlam",q:"This green alga is <i>Chlamydomonas</i> sp. Which phylum and photosynthetic pigment does it have?",o:["Chlorophyta, chlorophyll a and b","Phaeophyta, fucoxanthin","Chlorophyta, fucoxanthin","Phaeophyta, chlorophyll a and b"],e:"<i>Chlamydomonas</i> sp. is in Phylum Chlorophyta (green algae) with chlorophyll a and b."},
+{s:1,l:2,t:"img",img:"fucus",c:"fucus",q:"This seaweed-like alga is <i>Fucus</i> sp. Which pigment makes it brown, and which phylum is it in?",o:["Fucoxanthin, Phaeophyta","Chlorophyll a and b, Chlorophyta","Fucoxanthin, Chlorophyta","Chlorophyll a and b, Phaeophyta"],e:"Phylum Phaeophyta (brown algae, e.g. <i>Fucus</i> sp.) contains fucoxanthin."},
+{s:1,l:2,t:"match",c:"param",q:"Match each protozoan phylum to how its members move.",cats:["Pseudopodia","Cilia","Flagella","Nonmotile"],it:[["Rhizopoda",0],["Ciliophora",1],["Euglenophyta",2],["Apicomplexa",3]],e:"Protozoa are classified by locomotion: Rhizopoda use pseudopodia, Ciliophora use cilia, Euglenophyta use flagella and Apicomplexa are nonmotile."},
+{s:1,l:2,t:"img",img:"amoeba",c:"amoeba",q:"This protozoan changes shape and moves with temporary extensions of its cell. Which phylum is it?",o:["Rhizopoda (<i>Amoeba</i> sp.)","Ciliophora (<i>Paramecium</i> sp.)","Euglenophyta (<i>Euglena</i> sp.)","Apicomplexa (<i>Plasmodium</i> sp.)"],e:"Temporary extensions are pseudopodia, so this is Phylum Rhizopoda, e.g. <i>Amoeba</i> sp."},
+{s:1,l:2,t:"scn",q:"A pond organism is covered in tiny hair-like projections that it uses to swim and sweep in food. Which phylum is it most likely in?",o:["Ciliophora","Rhizopoda","Apicomplexa","Chlorophyta"],e:"Hair-like projections that beat to move the cell are cilia, so it is in Phylum Ciliophora, e.g. <i>Paramecium</i> sp."},
+{s:1,l:3,t:"img",img:"plas",c:"plas",q:"<i>Plasmodium</i> sp. has no pseudopodia, cilia or flagella for movement. How is it classified?",o:["Phylum Apicomplexa, nonmotile protozoa","Phylum Rhizopoda, moves by pseudopodia","Phylum Ciliophora, moves by cilia","Phylum Euglenophyta, moves by flagella"],e:"Protozoa are grouped by locomotion. Nonmotile protozoa such as <i>Plasmodium</i> sp. belong to Phylum Apicomplexa."},
+{s:2,l:1,t:"img",img:"chlor",c:"chlor",q:"<i>Chlorella</i> sp. is a green alga. What is its role in an aquatic ecosystem?",o:["Food source for zooplankton (primary consumers)","Causes malaria in humans","Produces penicillin","Decomposes dead wood"],e:"<i>Chlorella</i> sp. photosynthesises and is food for zooplankton, which are primary consumers in aquatic ecosystems."},
+{s:2,l:2,t:"mcq",q:"How do protozoa and algae help in sewage treatment?",o:["Biological processes remove contaminants so treated effluent is safe to release","They fix atmospheric nitrogen into ammonia","They produce penicillin that sterilises the water","They add contaminants that make water unsafe"],e:"Sewage treatment uses physical, chemical and biological processes. In the biological stage, protozoa and algae (e.g. <i>Chlorella</i> sp.) help remove contaminants to give safe treated effluent."},
+{s:2,l:2,t:"mcq",q:"Which disease is caused by the protist <i>Plasmodium</i> sp.?",o:["Malaria","Cholera","Food poisoning","Ringworm"],e:"Malaria is caused by <i>Plasmodium</i> sp. (Phylum Apicomplexa). This is a pathogenic role of Protista."},
+{s:2,l:3,t:"scn",q:"A traveller returns from a malaria-risk area with fever and rapidly developing anaemia. Which pathogen and vector most likely caused this?",o:["<i>Plasmodium</i> sp. spread by an infected female <i>Anopheles</i> mosquito","<i>Plasmodium</i> sp. spread by contaminated sewage","<i>Amoeba</i> sp. spread by an infected female <i>Anopheles</i> mosquito","<i>Chlorella</i> sp. spread by contaminated water"],e:"Malaria is caused by <i>Plasmodium</i> sp. Infection begins with the bite of an infected female <i>Anopheles</i> mosquito (the vector). Symptoms include fever and rapidly developing anaemia."},
+{s:2,l:3,t:"scn",q:"A pond loses almost all of its <i>Chlorella</i> sp. What is the most likely effect on the food chain?",o:["Zooplankton lose a food source, so the aquatic food chain is disrupted","Zooplankton increase because there is less competition","Nothing changes because algae are not food for other organisms","Malaria cases increase in the pond"],e:"<i>Chlorella</i> sp. is a food source for zooplankton (primary consumers). Without it, zooplankton and the organisms that depend on them are affected."}
+];
+const N=Q.length,BASE=Q.reduce((a,x)=>a+P[x.l],0),$=s=>document.querySelector(s),A=$("#app"),$$=s=>document.querySelectorAll(s);
+let i,sc,dmg,deck,miss,q,sel,fin,streak,charms,stt,av0=0;
+const AV=[["Bibi","#ffb3d1","bunny"],["Luna","#cdb6f5","cat"],["Momo","#ffd2a8","bear"]];
+function av(k,m,n){const c=AV[k][1],t=AV[k][2];const e=t=="bunny"?`<ellipse cx="34" cy="18" rx="8" ry="18" fill="${c}"/><ellipse cx="66" cy="18" rx="8" ry="18" fill="${c}"/><ellipse cx="34" cy="20" rx="3.5" ry="12" fill="#ff8fb8"/><ellipse cx="66" cy="20" rx="3.5" ry="12" fill="#ff8fb8"/>`:t=="cat"?`<path d="M22 44L24 8L48 28ZM78 44L76 8L52 28Z" fill="${c}"/>`:`<circle cx="26" cy="28" r="12" fill="${c}"/><circle cx="74" cy="28" r="12" fill="${c}"/>`;
+const ey=m==1?`<path d="M33 55Q39 47 45 55M55 55Q61 47 67 55" stroke="#4a2540" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<circle cx="39" cy="54" r="5" fill="#4a2540"/><circle cx="61" cy="54" r="5" fill="#4a2540"/><circle cx="40.8" cy="52" r="1.7" fill="#fff"/><circle cx="62.8" cy="52" r="1.7" fill="#fff"/>`;
+const mo=m==1?`<path d="M42 65Q50 76 58 65Z" fill="#e0609a"/>`:m==2?`<path d="M43 71Q50 63 57 71" stroke="#4a2540" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:`<path d="M44 66Q50 72 56 66" stroke="#4a2540" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+return `<svg viewBox="0 0 100 100" width="${n}" height="${n}" aria-hidden="true">${e}<circle cx="50" cy="60" r="34" fill="${c}"/>${ey}<circle cx="29" cy="66" r="5" fill="#ff8fb8" opacity=".7"/><circle cx="71" cy="66" r="5" fill="#ff8fb8" opacity=".7"/>${mo}<path d="M60 30L68 34L60 38ZM76 30L68 34L76 38Z" fill="#e0609a"/></svg>`}
+const pic=x=>{const a=[].concat(x||[]);return a.length?`<div class="strip">${a.map(k=>ico(k,a.length>3?72:a.length>1?90:150)).join("")}</div>`:""};
+const H=["Do protists have a true nucleus? That tells you their domain!","Think about how many cells most protists are made of.","Algae make food with light. Most protozoa swallow food. Who does both?","Spot the green chloroplasts, then remember it can also eat!","Look for a protist that is NOT an animal-like feeder.","Plant-like means it photosynthesises. Animal-like means it ingests food.","Green algae are named after their green pigment, chlorophyll.","‘Fuco’ is the pigment that gives brown algae their colour.","False feet, hairs, a whip, or no movement at all. Match the clue!","Look at the false feet (pseudopodia) in the picture.","Hair-like projections are called cilia. Which phylum starts with Cili…?","This protozoan does not move by itself. Which phylum is nonmotile?","Think about the aquatic food chain: who eats tiny algae?","Sewage treatment uses living things to help clean the water.","This disease is spread by mosquitoes.","The vector is a female mosquito of the genus Anopheles.","Imagine removing the bottom of the food chain."];
+const IM=["cell","forms",["chlam","amoeba","euglena","fucus"],"euglena",["chlam","euglena","amoeba"],["chlam","param","fucus","amoeba","plas"],"chlam","fucus",["amoeba","param","euglena","plas"],"amoeba","param","plas","chlor","sewage","plas",["mosq","plas"],["chlor","zoo"]];
+Q.forEach((x,k)=>{x.h=H[k];x.img=IM[k]});
+const ico=(k,n)=>`<svg viewBox="0 0 100 100" width="${n}" height="${n}" aria-hidden="true">${I[k]}</svg>`;
+const cardH=(k,c)=>{const d=CARDS[k];return `<div class="cr ${c||""}">${ico(k,70)}<b>${d[0]}</b>${d[1]}<br>${d[2]}</div>`};
+function intro(){A.innerHTML=`<div class="cd"><div class="big">✨🦠✨</div><h1>Protista Card Clash</h1>
+<p><b>Story:</b> Dr. Murk the Pond Polluter has fouled sparkly Lake Mikro! You are a Pond Ranger with an empty deck. Win protist cards in 3 stages and wash Murk’s pollution away.</p>
+<h3>How to play</h3><ol><li>Play ${N} rounds in 3 stages that follow your notes: characteristics, classification, then roles.</li><li>Tap an answer. For Matching and Sorting, choose a button for every item, then press Check answers.</li><li>Correct answers earn points, build combos and can win a protist card.</li><li>Your study buddy gives tips and cheers you on. You also have 3 ✨ charms that remove two wrong options.</li><li>Soft classical-style music and sound effects play while you study. Tap 🎵 at the top right to mute them.</li></ol>
+<h3>Choose your study buddy</h3><div class="pick">${AV.map((a,k)=>`<button class="pk${k==av0?" sel":""}" data-k="${k}">${av(k,1,70)}<br>${a[0]}</button>`).join("")}</div><button class="btn" id="go">Start game</button></div>`;$$(".pk").forEach(b=>b.onclick=()=>{av0=+b.dataset.k;$$(".pk").forEach(c=>c.classList.toggle("sel",c===b))});$("#go").onclick=begin}
+const CP=[[-12,0],[-17,0],[-15,1],[-20,1],[-19,0],[-12,0],[-19,0],[-17,0]],ML=[[16,14],[12,11],[9,7],[9,11],[12,9],[7,4],[9,7],[11,7]],fr=n=>293.66*2**(n/12);
+let ac,mg,sg,mus=true,bar=0,nt=0;
+function tone(f,t,d,ty,v,a,o2){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(o2||mg);o.start(t);o.stop(t+d+.1)}
+function play(){if(!mus||!ac||ac.state!="running")return;nt=Math.max(nt,ac.currentTime+.05);while(nt<ac.currentTime+1.5){const b=bar++%8,E=.4,r=CP[b][0],m=CP[b][1]?15:16,p=(n,t,d,v)=>{tone(fr(n),t,d,"sine",v,.03);tone(fr(n)*2,t,d*.5,"sine",v*.2,.03)};p(r,nt,3.4,.12);[0,7,12,m,12,7,12,m].forEach((o,k)=>p(r+12+o,nt+k*E,1.6,.055));ML[b].forEach((n,k)=>p(n,nt+k*4*E,2.6,.1));nt+=8*E}}
+function init(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.55;mg.connect(ac.destination);sg=ac.createGain();sg.gain.value=1;sg.connect(ac.destination);setInterval(play,400)}return ac.resume()}
+function music(){if(!mus)return;try{init().then(()=>{mg.gain.setTargetAtTime(.55,ac.currentTime,.3);play()})}catch(e){}}
+function toggle(){mus=!mus;$("#mu").textContent=mus?"🎵":"🔇";if(mus)music();else if(ac){mg.gain.setTargetAtTime(0,ac.currentTime,.2);setTimeout(()=>{if(!mus)ac.suspend()},800)}}
+$("#mu").onclick=toggle;
+function snd(k){if(!mus)return;try{init().then(()=>{const t=ac.currentTime+.01,S={click:[[700,0,.1,"sine",.2]],ok:[[1047,0,.3,"triangle",.22],[1319,.09,.3,"triangle",.22],[1568,.18,.45,"triangle",.22]],no:[[330,0,.3,"sine",.25],[262,.14,.4,"sine",.25]],card:[[1047,0,.3,"triangle",.22],[1319,.08,.3,"triangle",.22],[1568,.16,.3,"triangle",.22],[2093,.24,.6,"triangle",.2]],win:[[523,0,.4,"triangle",.22],[659,.15,.4,"triangle",.22],[784,.3,.4,"triangle",.22],[1047,.45,.9,"triangle",.24]]};S[k].forEach(x=>tone(x[0],t+x[1],x[2],x[3],x[4],.005,sg))})}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b){init();if(!b.matches(".op,#ck,#mu"))snd("click")}});
+function begin(){music();i=0;sc=0;dmg=0;deck=new Set();miss=[];streak=0;charms=3;stt=[[0,0],[0,0],[0,0]];stage()}
+function stage(){const s=ST[Q[i].s];A.innerHTML=`<div class="cd"><div class="big">${s.e}</div><h1>Stage ${Q[i].s+1}: ${s.n}</h1><p style="text-align:center"><b>${s.lo}</b></p><div class="coach">${av(av0,1,64)}<div class="bub"><b>${AV[av0][0]}:</b> Ready? Let’s learn together!</div></div><div class="tip"><b>Quick recap:</b> ${s.tip}</div><button class="btn" id="go">Let’s go</button></div>`;$("#go").onclick=round;scrollTo(0,0)}
+function round(){q=Q[i];fin=false;sel={};
+A.innerHTML=`<div class="hud"><span>${ST[q.s].e} Stage ${q.s+1}</span><span>Round ${i+1}/${N}</span><span>🃏 <span id="dk">${deck.size}</span>/7</span><span>⭐ <span id="sc">${sc}</span></span><span>🔥 <span id="sk">${streak}</span></span></div>
+<div class="bar"><i id="hp" style="width:${100-dmg/BASE*100}%"></i></div><small>Murk’s pollution level</small>
+<div class="cd"><div class="tg"><span>${LV[q.l]}</span><span>${TY[q.t]}</span><span>+${P[q.l]}</span></div><h2>${q.q}</h2>${pic(q.img)}<div class="coach" id="ch">${av(av0,0,64)}<div class="bub"><b>${AV[av0][0]}:</b> ${q.h}</div></div><div id="bd"></div></div><div id="fb"></div>`;
+q.t=="match"||q.t=="sort"?asg():mc();scrollTo(0,0)}
+function mc(){const o=q.o.map((t,k)=>[t,!k]).sort(()=>Math.random()-.5);
+$("#bd").innerHTML=o.map(x=>`<button class="op">${x[0]}</button>`).join("")+(charms?`<button class="btn alt" id="ht">✨ Use charm: remove 2 wrong options (${charms} left)</button>`:"");
+$$(".op").forEach((b,k)=>b.onclick=()=>{if(fin)return;$$(".op").forEach((c,j)=>{if(o[j][1])c.classList.add("ok")});if(!o[k][1])b.classList.add("no");end(o[k][1])});
+if(charms)$("#ht").onclick=()=>{if(fin)return;charms--;const w=[...$$(".op")].filter((c,j)=>!o[j][1]).sort(()=>Math.random()-.5).slice(0,2);w.forEach(c=>c.style.display="none");$("#ht").remove()}}
+function asg(){$("#bd").innerHTML=q.it.map((x,n)=>`<div class="rw"><div>${x[0]}</div>${q.cats.map((c,k)=>`<button class="ch" data-n="${n}" data-k="${k}">${c}</button>`).join("")}</div>`).join("")+`<button class="btn" id="ck" disabled>Check answers</button>`;
+$$(".ch").forEach(b=>b.onclick=()=>{if(fin)return;const n=+b.dataset.n;sel[n]=+b.dataset.k;$$(`.ch[data-n="${n}"]`).forEach(c=>c.classList.toggle("sel",c===b));$("#ck").disabled=Object.keys(sel).length<q.it.length});
+$("#ck").onclick=()=>{if(fin)return;let all=true;q.it.forEach((x,n)=>{$$(`.ch[data-n="${n}"]`).forEach((c,k)=>{c.classList.remove("sel");if(k==x[1])c.classList.add("ok");else if(sel[n]==k){c.classList.add("no");all=false}})});$("#ck").style.display="none";end(all)}}
+function end(ok){fin=true;const p=P[q.l],nw=ok&&q.c&&!deck.has(q.c);let b=0;
+stt[q.s][1]++;
+if(ok){streak++;b=streak>=3?10:streak==2?5:0;sc+=p+b;dmg+=p;stt[q.s][0]++;if(q.c)deck.add(q.c)}else{streak=0;miss.push(i+1)}
+snd(ok?(nw?"card":"ok"):"no");$("#ch").innerHTML=av(av0,ok?1:2,64)+`<div class="bub ${ok?"g":"b"}"><b>${AV[av0][0]}:</b> ${ok?["Yay, you got it!","Amazing, keep going!","You’re so smart!"][i%3]:"It’s okay! Read the explanation with me."}</div>`;$("#dk").textContent=deck.size;$("#sc").textContent=sc;$("#sk").textContent=streak;$("#hp").style.width=(100-dmg/BASE*100)+"%";
+const last=i==N-1,ns=!last&&Q[i+1].s!=q.s;
+$("#fb").innerHTML=`<div class="fb ${ok?"g":"b"}" role="status"><b>${ok?"✅ Correct! Murk takes "+p+" damage."+(b?" Combo bonus +"+b+"!":""):"❌ Not quite. Murk dodges this one."}</b><p>${q.e}</p>${nw?`<p><b>🃏 New card won!</b></p><div class="pc nw">${cardH(q.c)}</div>`:""}<button class="btn" id="nx">${last?"Finish game":ns?"Next stage":"Next round"}</button></div>`;
+$("#nx").onclick=()=>{i++;last?over():ns?stage():round()};$("#fb").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function over(){snd("win");const f=dmg/BASE,r=f>=.85?"Grand Pond Ranger: Lake Mikro sparkles again!":f>=.5?"Murk retreats and the lake is recovering.":"Murk survives for now. Train and try again!";
+A.innerHTML=`<div class="cd" style="text-align:center"><div class="big">🏆</div><div class="pc">${av(av0,1,90)}</div><h1>Game complete!</h1><h2>${r}</h2><p>Final score: <b>${sc}</b><br>Pollution cleaned: <b>${Math.round(f*100)}%</b><br>Cards collected: <b>${deck.size}/7</b></p>${ST.map((s,k)=>`<p>${s.e} Stage ${k+1}: <b>${stt[k][0]}/${stt[k][1]}</b> correct</p>`).join("")}<p>${miss.length?"Rounds to revisit: "+miss.join(", "):"Perfect run with no mistakes!"}</p></div>
+<h3>Your protist deck</h3><div class="gr">${Object.keys(CARDS).map(k=>cardH(k,deck.has(k)?"":"lk")).join("")}</div><button class="btn" id="re">Play again</button>`;$("#re").onclick=begin;scrollTo(0,0)}
+intro();
+</script>
+</body>
+</html>
